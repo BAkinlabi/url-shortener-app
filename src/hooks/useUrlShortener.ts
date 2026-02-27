@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { urlService } from "@/services/UrlShortenerService";
 import { ShortenedUrl } from "@/types/ShortenedUrl";
 import { ShortenUrlRequest } from "@/types/ShortenUrlRequest";
+import { ApiError } from "@/types/ApiError";
 import { getErrorMessage } from "@/utils/validation";
 
 export const useUrlService = () => {
@@ -17,7 +18,7 @@ export const useUrlService = () => {
       setError(null);
       try {
         const response = await urlService.shortenUrl(request);
-        await getUrls(); // Refresh the list
+        await fetchUrls(); // Refresh the list
         return response.shortUrl;
       } catch (err) {
         const errorMessage = getErrorMessage(err);
@@ -30,7 +31,7 @@ export const useUrlService = () => {
     [],
   );
 
-  const getUrls = useCallback(async () => {
+  const fetchUrls = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -44,11 +45,29 @@ export const useUrlService = () => {
     }
   }, []);
 
+  const deleteUrl = useCallback(async (alias: string): Promise<boolean> => {
+    setLoading(true);
+    setError(null);
+    try {
+      await urlService.deleteUrl(alias);
+      setUrls((prevUrls) => prevUrls.filter((url) => url.alias !== alias));
+      return true;
+    } catch (err) {
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage);
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   return {
     urls,
     loading,
     error,
     shortenUrl,
+    fetchUrls,
+    deleteUrl,
     clearError: () => setError(null),
   };
 };
