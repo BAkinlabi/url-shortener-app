@@ -18,7 +18,7 @@ export const useUrlService = () => {
       setError(null);
       try {
         const response = await urlService.shortenUrl(request);
-        await fetchUrls(); // Refresh the list
+        await getUrls(); // Refresh the list
         return response.shortUrl;
       } catch (err) {
         const errorMessage = getErrorMessage(err);
@@ -31,7 +31,7 @@ export const useUrlService = () => {
     [],
   );
 
-  const fetchUrls = useCallback(async () => {
+  const getUrls = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -66,7 +66,7 @@ export const useUrlService = () => {
     loading,
     error,
     shortenUrl,
-    fetchUrls,
+    getUrls,
     deleteUrl,
     clearError: () => setError(null),
   };
