@@ -30,8 +30,13 @@ apiClient.interceptors.response.use(
   },
 );
 
-export const urlService = {
+export const urlApiService = {
+  
   async shortenUrl(request: ShortenUrlRequest): Promise<ShortenUrlResponse> {
+
+     console.log("apiClient.defaults.baseURL: ", apiClient.defaults.baseURL);
+    console.log("NODE_ENV: ", process.env.NODE_ENV);
+
     const response: AxiosResponse<ShortenUrlResponse> = await apiClient.post(
       "/shorten",
       request,
@@ -40,6 +45,9 @@ export const urlService = {
   },
 
   async getAllUrls(): Promise<ShortenedUrl[]> {
+    console.log("apiClient.defaults.baseURL: ", apiClient.defaults.baseURL);
+    console.log("NODE_ENV: ", process.env.NODE_ENV);
+
     const response: AxiosResponse<ShortenedUrl[]> =
       await apiClient.get("/urls");
     return response.data;

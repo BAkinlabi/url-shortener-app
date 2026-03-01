@@ -1,7 +1,7 @@
 // custom hooks - reusable functions that encapsulate stateful logic and side effects.
 
 import { useState, useCallback } from "react";
-import { urlService } from "@/services/UrlShortenerService";
+import { urlApiService } from "@/services/urlApiService";
 import { ShortenedUrl } from "@/types/ShortenedUrl";
 import { ShortenUrlRequest } from "@/types/ShortenUrlRequest";
 import { ApiError } from "@/types/ApiError";
@@ -13,11 +13,16 @@ export const useUrlService = () => {
   const [error, setError] = useState<string | null>(null);
 
   const shortenUrl = useCallback(
-    async (request: ShortenUrlRequest): Promise<string | null> => {
+    async (fullUrl: string, customAlias?: string): Promise<string | null> => {
       setLoading(true);
       setError(null);
       try {
-        const response = await urlService.shortenUrl(request);
+        // Create the request object from the parameters
+        const request: ShortenUrlRequest = {
+          fullUrl,
+          customAlias
+        };
+        const response = await urlApiService.shortenUrl(request);
         await getUrls(); // Refresh the list
         return response.shortUrl;
       } catch (err) {
@@ -35,7 +40,7 @@ export const useUrlService = () => {
     setLoading(true);
     setError(null);
     try {
-      const fetchedUrls = await urlService.getAllUrls();
+      const fetchedUrls = await urlApiService.getAllUrls();
       setUrls(fetchedUrls);
     } catch (err) {
       const errorMessage = getErrorMessage(err);
@@ -49,7 +54,7 @@ export const useUrlService = () => {
     setLoading(true);
     setError(null);
     try {
-      await urlService.deleteUrl(alias);
+      await urlApiService.deleteUrl(alias);
       setUrls((prevUrls) => prevUrls.filter((url) => url.alias !== alias));
       return true;
     } catch (err) {
