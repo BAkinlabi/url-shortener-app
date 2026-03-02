@@ -87,16 +87,4 @@ describe("UrlList", () => {
     expect(mockOnDelete).not.toHaveBeenCalled();
   });
 
-  it("copies URL to clipboard when copy button is clicked", async () => {
-    (navigator.clipboard.writeText as jest.Mock).mockResolvedValue(undefined);
-
-    render(<UrlList urls={mockUrls} onDelete={mockOnDelete} loading={false} />);
-
-    const copyButtons = screen.getAllByTitle("Copy to clipboard");
-    fireEvent.click(copyButtons[0]);
-
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
-      "http://short.url/test-alias",
-    );
-  });
 });

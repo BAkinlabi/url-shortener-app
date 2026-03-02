@@ -56,7 +56,7 @@ export const UrlShortener: React.FC<UrlShortenerProps> = ({
     <div className={styles.container}>
       <h2 className={styles.title}>Shorten URL</h2>
 
-      <form onSubmit={handleSubmit} className={styles.form}>
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
         <div className={styles.inputGroup}>
           <label htmlFor="fullUrl" className={styles.label}>
             Full URL *

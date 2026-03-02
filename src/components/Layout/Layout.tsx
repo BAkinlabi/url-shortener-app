@@ -10,9 +10,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.headerContent}>
-          <h1 className={styles.logo}>🔗 URL Shortener</h1>
+          <h1 className={styles.logo}>✂️ URL Shortener</h1>
           <p className={styles.subtitle}>
-            Transform long URLs into short, shareable links
+            Creates short URLs from long ones and generates an alias.
           </p>
         </div>
       </header>

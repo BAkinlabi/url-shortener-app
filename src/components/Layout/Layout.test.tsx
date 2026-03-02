@@ -22,9 +22,11 @@ describe("Layout", () => {
       </Layout>,
     );
 
-    expect(screen.getByText("🔗 URL Shortener")).toBeInTheDocument();
+    expect(screen.getByText("✂️ URL Shortener")).toBeInTheDocument();
     expect(
-      screen.getByText("Transform long URLs into short, shareable links"),
+      screen.getByText(
+        "Creates short URLs from long ones and generates an alias.",
+      ),
     ).toBeInTheDocument();
   });
 });

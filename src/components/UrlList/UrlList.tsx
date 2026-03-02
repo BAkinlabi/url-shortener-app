@@ -23,19 +23,10 @@ export const UrlList: React.FC<UrlListProps> = ({
     }
   };
 
-  const handleCopyUrl = async (shortUrl: string) => {
-    try {
-      await navigator.clipboard.writeText(shortUrl);
-      // You could add a toast notification here
-    } catch (err) {
-      console.error("Failed to copy URL:", err);
-    }
-  };
-
   if (loading && urls.length === 0) {
     return (
       <div className={styles.container}>
-        <h2 className={styles.title}>Your Shortened URLs</h2>
+        <h2 className={styles.title}>Shortened URLs</h2>
         <div className={styles.loading}>Loading...</div>
       </div>
     );
@@ -43,7 +34,7 @@ export const UrlList: React.FC<UrlListProps> = ({
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>Your Shortened URLs</h2>
+      <h2 className={styles.title}>Shortened URLs</h2>
 
       {urls.length === 0 ? (
         <div className={styles.empty}>
@@ -63,14 +54,6 @@ export const UrlList: React.FC<UrlListProps> = ({
                       readOnly
                       className={styles.urlInput}
                     />
-                    <button
-                      onClick={() => handleCopyUrl(url.shortUrl)}
-                      className={styles.copyButton}
-                      title="Copy to clipboard"
-                      type="button"
-                    >
-                      📋
-                    </button>
                   </div>
                 </div>
 

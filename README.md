@@ -2,7 +2,8 @@
 
 Url Shortener App
 
-````markdown
+This is a front-end application that transforms long urls into short ones and genarates a random alias for the url if ones is not supplied. The aplication interacts with a backend API to conduct CRUD operations.
+
 # Local Development Setup
 
 ## Prerequisites
@@ -19,6 +20,7 @@ Url Shortener App
    cd c:\Dev\url-shortener-app
    npm install
    ```
+
 ````
 
 2. **Configure environment:**
@@ -125,3 +127,4 @@ Or use Docker for containerized deployment.
 ```
 
 ```
+````

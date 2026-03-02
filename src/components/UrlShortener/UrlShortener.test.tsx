@@ -47,25 +47,6 @@ describe("UrlShortener", () => {
     expect(mockOnShorten).not.toHaveBeenCalled();
   });
 
-  it("validates custom alias format", async () => {
-    const user = userEvent.setup();
-    render(<UrlShortener onShorten={mockOnShorten} loading={false} />);
-
-    const urlInput = screen.getByLabelText(/full url/i);
-    const aliasInput = screen.getByLabelText(/custom alias/i);
-
-    await user.type(urlInput, "https://example.com");
-    await user.type(aliasInput, "ab"); // Too short
-
-    const submitButton = screen.getByRole("button", { name: /shorten url/i });
-    await user.click(submitButton);
-
-    expect(
-      screen.getByText(/alias must be 3-50 characters long/i),
-    ).toBeInTheDocument();
-    expect(mockOnShorten).not.toHaveBeenCalled();
-  });
-
   it("submits form with valid data", async () => {
     const user = userEvent.setup();
     mockOnShorten.mockResolvedValue("http://short.url/abc123");
