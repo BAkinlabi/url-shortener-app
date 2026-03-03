@@ -113,13 +113,6 @@ export const UrlShortener: React.FC<UrlShortenerProps> = ({
               readOnly
               className={styles.resultInput}
             />
-            <button
-              onClick={() => navigator.clipboard.writeText(result)}
-              className={styles.copyButton}
-              type="button"
-            >
-              Copy
-            </button>
           </div>
         </div>
       )}

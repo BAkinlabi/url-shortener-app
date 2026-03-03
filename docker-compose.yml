@@ -8,7 +8,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:7102
     volumes:
       - .:/app
       - /app/node_modules
@@ -21,6 +21,6 @@ services:
   api:
     image: your-dotnet-api:latest
     ports:
-      - "8080:8080"
+      - "7102:7102"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development

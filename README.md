@@ -64,7 +64,7 @@ npm run docker:run
 
 ## API Integration
 
-The frontend expects the .NET API to be running on `http://localhost:8080` by default. The API should implement the following endpoints:
+The frontend expects the .NET API to be running on `http://localhost:7102` by default. The API should implement the following endpoints:
 
 - `POST /shorten` - Create shortened URL
 - `GET /urls` - List all URLs
